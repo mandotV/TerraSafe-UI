@@ -1,0 +1,269 @@
+.primaryCustom {
+    background-color: #607456;
+}
+
+.secondaryCustom {
+    background-color: #EEE0CC;
+}
+
+.tertiaryCustom {
+    background-color: #BA6A4C;
+}
+
+.quarternaryCustom {
+    background-color: #7B2525;
+}
+/* ==========================================================
+   Slope Guard — Nature / Agriculture Alert Theme
+   Light, organic, modern. Soil + field colors with a clear
+   red alert accent reserved only for warnings.
+   ========================================================== */
+
+:root {
+  /* --- Base palette (yours) --- */
+  --sg-green: #607456;
+  --sg-cream: #EEE0CC;
+  --sg-brown: #BA6A4C;
+  --sg-red: #7B2525;
+
+  /* --- Supporting tints/shades, derived from the same 4 --- */
+  --sg-green-light: #8CA37E;   /* soft field green, for accents/hover */
+  --sg-green-dark: #47563F;    /* deep leaf, for text on cream */
+  --sg-cream-light: #FBF8F2;   /* near-white, page base */
+  --sg-cream-dark: #E1CFAE;    /* soft shadow/border tone */
+  --sg-brown-light: #D9A483;   /* light soil, subtle backgrounds */
+  --sg-red-soft: #A8483F;      /* softened alert red for badges/text */
+
+  /* --- Two small supporting additions for an ag feel --- */
+  --sg-gold: #D9A441;          /* wheat/harvest gold, secondary accent */
+  --sg-sky: #9DB7A6;           /* muted sage-sky, for calm/status-ok tones */
+
+  --sg-radius: 16px;
+  --sg-shadow: 0 6px 20px rgba(71, 86, 63, 0.12);
+  --sg-shadow-sm: 0 2px 8px rgba(71, 86, 63, 0.08);
+}
+
+/* Utility text/bg classes kept for backward compatibility */
+.primaryCustom { color: var(--sg-green); }
+.secondaryCustom { color: var(--sg-cream); }
+.tertiaryCustom { color: var(--sg-brown); }
+.quarternaryCustom { color: var(--sg-red); }
+.bg-primaryCustom { background-color: var(--sg-green); }
+.bg-secondaryCustom { background-color: var(--sg-cream); }
+.bg-tertiaryCustom { background-color: var(--sg-brown); }
+.bg-quarternaryCustom { background-color: var(--sg-red); }
+
+/* ----------------------------------------------------------
+   Page background — light, warm off-white with soft blurred
+   organic "field" shapes drifting in the corners. Subtle,
+   not decorative-heavy; reads as calm/agricultural, not busy.
+   ---------------------------------------------------------- */
+body,
+.sg-app-bg {
+  background-color: var(--sg-cream-light);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.sg-app-bg::before,
+.sg-app-bg::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sg-app-bg::before {
+  width: 480px;
+  height: 480px;
+  background: var(--sg-green-light);
+  opacity: 0.18;
+  top: -160px;
+  left: -160px;
+}
+
+.sg-app-bg::after {
+  width: 420px;
+  height: 420px;
+  background: var(--sg-gold);
+  opacity: 0.14;
+  bottom: -140px;
+  right: -140px;
+}
+
+/* Make sure real content sits above the blobs */
+.sg-app-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ----------------------------------------------------------
+   Header
+   ---------------------------------------------------------- */
+.sg-header {
+  background-color: var(--sg-cream-light);
+  border-bottom: 1px solid var(--sg-cream-dark);
+  box-shadow: var(--sg-shadow-sm);
+}
+
+.sg-header .sg-brand-title {
+  color: var(--sg-green-dark);
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+/* Emergency contact reads like a small alert chip, not plain text */
+.sg-header .sg-emergency {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sg-red);
+  font-weight: 700;
+  background: rgba(123, 37, 37, 0.08);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.sg-header .sg-emergency::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sg-red);
+  animation: sg-pulse 1.6s ease-in-out infinite;
+}
+
+.sg-header .sg-tagline {
+  color: var(--sg-green-dark);
+  opacity: 0.75;
+  font-style: italic;
+}
+
+@keyframes sg-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(123, 37, 37, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(123, 37, 37, 0); }
+}
+
+/* ----------------------------------------------------------
+   Sidebar (CoreUI CSidebar overrides) — light, pill-style
+   active states instead of solid dark blocks
+   ---------------------------------------------------------- */
+.sg-sidebar {
+  background-color: var(--sg-cream-light) !important;
+  border-right: 1px solid var(--sg-cream-dark);
+}
+
+.sg-sidebar .nav-link,
+.sg-sidebar .sidebar-nav .nav-link {
+  color: var(--sg-green-dark) !important;
+  border-radius: 999px;
+  margin: 2px 10px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sg-sidebar .nav-link:hover,
+.sg-sidebar .sidebar-nav .nav-link:hover {
+  background-color: var(--sg-green-light) !important;
+  color: #fff !important;
+}
+
+.sg-sidebar .nav-link.active,
+.sg-sidebar .sidebar-nav .nav-link.active {
+  background-color: var(--sg-green) !important;
+  color: #fff !important;
+  box-shadow: var(--sg-shadow-sm);
+}
+
+.sg-sidebar .nav-icon {
+  color: var(--sg-green);
+  opacity: 0.9;
+}
+
+.sg-sidebar .nav-link.active .nav-icon,
+.sg-sidebar .nav-link:hover .nav-icon {
+  color: #fff;
+  opacity: 1;
+}
+
+/* ----------------------------------------------------------
+   Footer
+   ---------------------------------------------------------- */
+.sg-footer {
+  background-color: var(--sg-cream-light);
+  border-top: 1px solid var(--sg-cream-dark);
+  color: var(--sg-green-dark);
+}
+
+.sg-footer a {
+  color: var(--sg-brown);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sg-footer a:hover {
+  color: var(--sg-red-soft);
+  text-decoration: underline;
+}
+
+/* ----------------------------------------------------------
+   Cards / dashboard content
+   ---------------------------------------------------------- */
+.sg-card {
+  background-color: #fff;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-cream-dark);
+  box-shadow: var(--sg-shadow);
+  border-left: 4px solid var(--sg-green);
+}
+
+.sg-card-header {
+  color: var(--sg-green-dark);
+  font-weight: 700;
+  border-bottom: 1px solid var(--sg-cream-dark);
+}
+
+/* Status badges — the only place bright red/gold should appear */
+.sg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.sg-badge-safe {
+  background: rgba(96, 116, 86, 0.12);
+  color: var(--sg-green-dark);
+}
+.sg-badge-safe::before {
+  content: '';
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--sg-green);
+}
+
+.sg-badge-watch {
+  background: rgba(217, 164, 65, 0.15);
+  color: #8a660f;
+}
+.sg-badge-watch::before {
+  content: '';
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--sg-gold);
+}
+
+.sg-badge-warning {
+  background: rgba(123, 37, 37, 0.12);
+  color: var(--sg-red);
+}
+.sg-badge-warning::before {
+  content: '';
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--sg-red);
+  animation: sg-pulse 1.6s ease-in-out infinite;
+}
