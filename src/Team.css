@@ -1,0 +1,74 @@
+:root {
+  --sg-green: #607456;
+  --sg-cream: #EEE0CC;
+  --sg-brown: #BA6A4C;
+  --sg-red: #7B2525;
+
+  /* --- Supporting tints/shades, derived from the same 4 --- */
+  --sg-green-light: #8CA37E;   /* soft field green, for accents/hover */
+  --sg-green-dark: #47563F;    /* deep leaf, for text on cream */
+  --sg-cream-light: #FBF8F2;   /* near-white, page base */
+  --sg-cream-dark: #E1CFAE;    /* soft shadow/border tone */
+  --sg-brown-light: #D9A483;   /* light soil, subtle backgrounds */
+  --sg-red-soft: #A8483F;      /* softened alert red for badges/text */
+
+  /* --- Two small supporting additions for an ag feel --- */
+  --sg-gold: #D9A441;          /* wheat/harvest gold, secondary accent */
+  --sg-sky: #9DB7A6;           /* muted sage-sky, for calm/status-ok tones */
+
+  --sg-radius: 16px;
+  --sg-shadow: 0 6px 20px rgba(71, 86, 63, 0.12);
+  --sg-shadow-sm: 0 2px 8px rgba(71, 86, 63, 0.08);
+}
+
+.team-section {
+  background-color: var(--sg-cream-light);
+  border-bottom: 1px solid var(--sg-cream-dark);
+  box-shadow: var(--sg-shadow-sm);
+}
+
+.team-card {
+  background-color: var(--sg-cream-light, #ffffff) !important;
+  border-right: 1px solid var(--sg-cream-dark, #e0e0e0);
+  border-radius: 20px;
+  transition: all 0.25s ease-in-out;
+}
+
+.team-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.leader-card {
+  border-top: 5px solid #198754;
+}
+
+.team-image {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.leader-card .team-image {
+  width: 150px;
+  height: 150px;
+}
+
+.hierarchy-line {
+  width: 2px;
+  height: 40px;
+  background-color: #adb5bd;
+  margin: 0 auto 20px;
+}
+
+.team-card h4,
+.team-card h5 {
+  color: #212529;
+}
+
+.team-card p {
+  font-size: 14px;
+}

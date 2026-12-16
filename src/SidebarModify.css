@@ -1,0 +1,21 @@
+/* Force sidebar into narrow collapsed view on mobile devices (e.g. 425px width) */
+@media (max-width: 600px) {
+  .sidebar,
+  .sidebar-nav {
+    width: 4rem !important; /* Standard CoreUI narrow sidebar width */
+  }
+
+  /* Hide text labels, show only icons */
+  .sidebar-nav .nav-link span,
+  .sidebar-brand,
+  .sidebar-title {
+    display: none !important;
+  }
+
+  /* Center nav icons inside the narrow container */
+  .sidebar-nav .nav-icon {
+    margin-right: 0 !important;
+    display: block !important;
+    margin: 0 auto !important;
+  }
+}

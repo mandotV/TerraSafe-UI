@@ -1,0 +1,136 @@
+/* Styling variables */
+:root {
+  --ts-primary-gradient: linear-gradient(135deg, rgba(41, 253, 13, 0.08) 0%, rgba(39, 240, 13, 0.08) 100%);
+  --ts-glass-bg: rgba(255, 255, 255, 0.7);
+  --ts-glass-border: 1px solid rgba(230, 240, 225, 0.8);
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header styling */
+.about-card {
+  background: var(--ts-primary-gradient);
+  border: var(--ts-glass-border);
+  backdrop-filter: blur(10px);
+}
+
+.about-title {
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+/* Metric Pills */
+.metric-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1rem;
+  border-radius: 50rem;
+  font-size: 0.875rem;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Glass Panels */
+.glass-panel {
+  background: var(--ts-glass-bg);
+  backdrop-filter: blur(10px);
+  border: var(--ts-glass-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Monitor item cards inside "What We Monitor" */
+.monitor-item {
+  background: rgba(248, 249, 250, 0.8);
+  border-left: 4px solid #0dfd35;
+  background: var(--ts-primary-gradient);
+}
+
+/* Workflow Steps */
+.step-card {
+  background: #ffffff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+}
+
+.step-card.active {
+  background: #0d6efd;
+  color: #ffffff;
+  border-color: #0d6efd;
+}
+
+.step-arrow {
+  color: #94a3b8;
+  font-weight: bold;
+}
+
+/* Feature Grid Cards */
+.about-feature-card {
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  transition: all 0.2s ease;
+}
+
+.about-feature-card:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+/* Goal & Disclaimer */
+.goal-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #e2e8f0;
+}
+
+.disclaimer-box {
+  background: #f1f5f9;
+  border-left: 4px solid #64748b;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .step-arrow {
+    display: none;
+  }
+}
+
+.about-section {
+  position: relative;
+  min-height: 120vh;
+
+  /* CHANGE THIS TO YOUR IMAGE */
+  background-image: url('./assets/slope-guard.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: white;
+  opacity: 0.5;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 15, 25, 0.90) 0%,
+      rgba(5, 15, 25, 0.70) 45%,
+      rgba(5, 15, 25, 0.30) 100%
+    );
+}

@@ -111,7 +111,7 @@ body,
 }
 
 .sg-header .sg-brand-title {
-  color: var(--sg-green-dark);
+  /* color: var(--sg-green-dark); */
   font-weight: 800;
   letter-spacing: 0.3px;
 }
@@ -187,6 +187,129 @@ body,
 .sg-sidebar .nav-link:hover .nav-icon {
   color: #fff;
   opacity: 1;
+}
+
+/* --- COLLAPSED ICON SIDEBAR FOR 425px WIDTH OR 600px HEIGHT --- */
+@media (max-width: 425px), (max-height: 600px) {
+  /* Narrow container width while preserving link clicks */
+  .sg-sidebar,
+  .sidebar.sg-sidebar {
+    width: 64px !important;
+    min-width: 64px !important;
+    padding: 8px 0 !important;
+  }
+
+  /* Transform links into clickable circular icon buttons */
+  .sg-sidebar .nav-link,
+  .sg-sidebar .sidebar-nav .nav-link {
+    margin: 6px auto !important;
+    padding: 0 !important;
+    width: 44px !important;
+    height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    pointer-events: auto !important; /* Ensures click navigation stays active */
+  }
+
+  /* Hide text labels and section headers */
+  .sg-sidebar .nav-link span,
+  .sg-sidebar .sidebar-brand,
+  .sg-sidebar .nav-title {
+    display: none !important;
+  }
+
+  /* Center icons inside the click targets */
+  .sg-sidebar .nav-icon {
+    margin: 0 !important;
+    width: 20px !important;
+    height: 20px !important;
+    pointer-events: none !important; /* Lets click events hit the NavLink directly */
+  }
+}
+
+
+/*cards in dashboard and realtime */
+/* --- SHARED DASHBOARD & REALTIME CARD BASE --- */
+.sg-card {
+  background-color: var(--sg-cream-light, #ffffff) !important;
+  border-right: 1px solid var(--sg-cream-dark, #e0e0e0);
+  border-radius: 20px;
+  transition: all 0.25s ease-in-out;
+}
+
+.sg-card-dark {
+  border-radius: 20px;
+  background: #123c35;
+  transition: all 0.25s ease-in-out;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS (425px width & 600px height) --- */
+@media (max-width: 425px), (max-height: 600px) {
+  /* Reduce container padding for mobile screen fit */
+  .container-fluid.p-4 {
+    padding: 0.75rem !important;
+  }
+
+  /* Compact card padding and spacing */
+  .sg-card {
+    padding: 0.85rem !important;
+  }
+
+  /* Scale headers and display values */
+  .sg-card h1 {
+    font-size: 1.6rem !important;
+  }
+
+  .sg-card h2 {
+    font-size: 1.4rem !important;
+  }
+
+  .sg-card h4, 
+  .sg-card h5 {
+    font-size: 1rem !important;
+  }
+
+  /* Chart canvas height constraint to prevent vertical overflow */
+  .sg-card canvas {
+    max-height: 220px !important;
+  }
+
+  /* Compact layout for SensorDashboard live monitoring card */
+  .sg-card-dark {
+    min-height: 480px !important;
+  }
+
+  /* Scale center indicator circle */
+  .sg-card-dark .mx-auto.my-5 {
+    width: 105px !important;
+    height: 105px !important;
+    margin-top: 1.25rem !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .sg-card-dark .mx-auto.my-5 i {
+    font-size: 36px !important;
+  }
+
+  .sg-card-dark h3 {
+    font-size: 1.1rem !important;
+    margin-top: 1rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  /* Adjust icon containers inside small metric cards */
+  .soil-card,
+  .mpu-card {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .soil-card i,
+  .mpu-card i {
+    font-size: 20px !important;
+  }
 }
 
 /* ----------------------------------------------------------
@@ -266,4 +389,219 @@ body,
   width: 8px; height: 8px; border-radius: 50%;
   background: var(--sg-red);
   animation: sg-pulse 1.6s ease-in-out infinite;
+}
+
+.sg-header-actions {
+  position: relative;
+}
+
+.sg-action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.sg-action-wrapper {
+  position: relative;
+}
+
+.sg-icon-button {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Bell */
+.notification-button {
+  background: var(--sg-cream-light);
+  color: rgb(129, 119, 119);
+  box-shadow: var(--sg-shadow);
+}
+
+.notification-button:hover {
+  background: #e9ecef;
+  transform: translateY(-2px);
+}
+
+/* Emergency */
+.emergency-button {
+  background: #dc3545;
+  color: white;
+  box-shadow: var(--sg-shadow);
+}
+
+.emergency-button:hover {
+  background: #bb2d3b;
+  transform: translateY(-2px);
+}
+
+/* Notification number */
+.sg-notification-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 20px;
+  background: #dc3545;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid white;
+}
+
+/* Popup */
+.sg-hover-panel {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  width: 310px;
+
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+
+  text-align: left;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+
+  transition: all 0.2s ease;
+
+  z-index: 1000;
+}
+
+/* Show popup on hover */
+.sg-action-wrapper:hover .sg-hover-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.sg-hover-panel h6 {
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+/* Notifications */
+.sg-notification-item {
+  padding: 10px 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.sg-notification-item strong {
+  display: block;
+  font-size: 14px;
+}
+
+.sg-notification-item small {
+  display: block;
+  margin-top: 3px;
+  color: #6c757d;
+}
+
+.sg-view-all {
+  padding-top: 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Emergency */
+.sg-emergency-panel {
+  width: 300px;
+}
+
+.sg-emergency-panel p {
+  font-size: 13px;
+  color: #6c757d;
+  margin-bottom: 12px;
+}
+
+.sg-emergency-panel a {
+  display: inline-flex;
+  align-items: center;
+
+  color: #dc3545;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sg-emergency-panel a:hover {
+  text-decoration: underline;
+}
+
+.soil-card {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: rgba(46, 203, 92, 0.12);
+  color: #2eb85c;
+}
+
+.mpu-card {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: rgba(255, 193, 7, 0.14);
+  color: #f9b115;
+}
+
+.background-asset {
+  min-height: 620px;
+  background-image: url('./assets/tch.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.cloud-background {
+  background-image: url('./assets/cloudy.jpg');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  opacity: 0.5;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Dark Mode Variant */
+/* .glass-card-dark {
+  background: rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+} */
+
+.circular-card {
+  width: 120px;
+  height: 120px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0
+}
+
+.text-outline {
+  -webkit-text-stroke: 2px 1D4533;
 }

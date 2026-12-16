@@ -1,0 +1,474 @@
+/* =========================================
+   SLOPEGUARD HOME PAGE
+   ========================================= */
+
+.slopeguard-home {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+
+/* =========================================
+   HERO
+   ========================================= */
+
+.hero-section {
+  position: relative;
+  min-height: 120vh;
+
+  /* CHANGE THIS TO YOUR IMAGE */
+  background-image: url('./assets/slope-guard.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+}
+
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 15, 25, 0.90) 0%,
+      rgba(5, 15, 25, 0.70) 45%,
+      rgba(5, 15, 25, 0.30) 100%
+    );
+}
+
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+
+.hero-badge {
+  display: inline-block;
+
+  padding: 8px 16px;
+  margin-bottom: 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(10px);
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+
+.hero-title {
+  font-size: clamp(45px, 6vw, 80px);
+
+  line-height: 1.05;
+
+  font-weight: 800;
+
+  letter-spacing: -2px;
+
+  margin-bottom: 25px;
+
+  color: white;
+}
+
+
+.hero-title span {
+  color: #6be6a4;
+}
+
+
+.hero-description {
+  max-width: 650px;
+
+  font-size: 18px;
+
+  line-height: 1.7;
+
+  color: rgba(255, 255, 255, 0.82);
+
+  margin-bottom: 35px;
+}
+
+
+.hero-button {
+  padding: 12px 24px;
+
+  border-radius: 8px;
+
+  font-weight: 600;
+
+  transition: 0.3s;
+
+  color: white;
+}
+
+
+.hero-button:hover {
+  transform: translateY(-3px);
+}
+
+
+.hero-button-outline {
+  padding: 12px 24px;
+
+  color: rgb(37, 230, 156);
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+
+  border-radius: 8px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================
+   FEATURES
+   ========================================= */
+
+.features-section {
+  padding: 100px 0;
+
+  background-color: var(--sg-cream-light);
+}
+
+
+.section-heading {
+  max-width: 700px;
+
+  margin: 0 auto 60px;
+
+  text-align: center;
+}
+
+
+.section-heading span {
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  color: #198754;
+}
+
+
+.section-heading h2 {
+  margin-top: 10px;
+
+  margin-bottom: 15px;
+
+  font-size: 42px;
+
+  font-weight: 700;
+
+  color: #172b2b;
+}
+
+
+.section-heading p {
+  color: #6c757d;
+
+  font-size: 17px;
+
+  line-height: 1.7;
+}
+
+.ground-tilt-image {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url('./assets/gt-img.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.soil-moisture-image {
+ background:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url('./assets/sm-image.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.rain-fall-image {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url('./assets/rf-img.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+
+.feature-card {
+  height: 100%;
+
+  padding: 35px;
+
+  /* background-color: var(--sg-cream-light); */
+
+  border-radius: 18px;
+
+  border: 1px solid #e9eeee;
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.05);
+
+  transition: 0.3s;
+}
+
+
+.feature-card:hover {
+  transform: translateY(-8px);
+
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.10);
+}
+
+
+.feature-icon {
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 20px;
+
+  border-radius: 14px;
+
+  background: #e7f8ef;
+
+  color: #198754;
+
+  font-size: 25px;
+}
+
+
+.feature-card h4 {
+  margin-bottom: 12px;
+
+  font-weight: 700;
+}
+
+
+.feature-card p {
+  margin: 0;
+
+  color: #6c757d;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   SYSTEM SECTION
+   ========================================= */
+
+.system-section {
+  padding: 100px 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      #102a2a,
+      #173d38
+    );
+
+  color: white;
+}
+
+
+.section-heading.light span {
+  color: #6be6a4;
+}
+
+
+.section-heading.light h2 {
+  color: white;
+}
+
+
+.carousel-content {
+  min-height: 400px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 50px 20%;
+}
+
+
+.carousel-number {
+  margin-bottom: 15px;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+  color: #6be6a4;
+}
+
+
+.carousel-content h3 {
+  margin-bottom: 20px;
+
+  font-size: 36px;
+
+  font-weight: 700;
+}
+
+
+.carousel-content p {
+  max-width: 700px;
+
+  font-size: 17px;
+
+  line-height: 1.8;
+
+  color: rgba(255, 255, 255, 0.75);
+}
+
+
+.system-flow {
+  margin-top: 25px;
+
+  padding: 15px 25px;
+
+  border-radius: 50px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  backdrop-filter: blur(10px);
+
+  font-weight: 600;
+}
+
+
+.system-flow span {
+  margin: 0 12px;
+
+  color: #6be6a4;
+}
+
+
+/* =========================================
+   CTA
+   ========================================= */
+
+.cta-section {
+  padding: 70px 0;
+
+  background: #6be6a4;
+}
+
+
+.cta-content {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 30px;
+}
+
+
+.cta-content span {
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  color: #245b45;
+}
+
+
+.cta-content h2 {
+  margin-top: 10px;
+
+  margin-bottom: 0;
+
+  font-size: 35px;
+
+  font-weight: 700;
+
+  color: #102a2a;
+}
+
+
+.cta-button {
+  padding: 14px 25px;
+
+  border-radius: 8px;
+
+  white-space: nowrap;
+
+  font-weight: 600;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  .hero-title {
+    font-size: 45px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .section-heading h2 {
+    font-size: 32px;
+  }
+
+  .carousel-content {
+    padding: 40px 10%;
+  }
+
+  .carousel-content h3 {
+    font-size: 28px;
+  }
+
+  .cta-content {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .cta-content h2 {
+    font-size: 28px;
+  }
+
+}

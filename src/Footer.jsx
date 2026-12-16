@@ -3,7 +3,7 @@ import { CFooter, CLink } from '@coreui/react'
 const FooterPage = () => (
   <CFooter className="sg-footer">
     <div>
-      <CLink href="#">Slope Guard </CLink>
+      <CLink href="#">TerraSafe </CLink>
       <span>&copy; 2026 Buanoy National High School.</span>
     </div>
     <div>

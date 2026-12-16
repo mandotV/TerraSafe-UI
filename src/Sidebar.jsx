@@ -1,55 +1,50 @@
-import React, { useState } from 'react'
-import {
-  CSidebar,
-  CSidebarBrand,
-  CSidebarHeader,
-  CSidebarToggler,
-  CSidebarNav,
-  CNavItem,
-  CNavGroup,
-  CNavTitle,
-  CTooltip
-} from '@coreui/react'
+import React from 'react'
+import { NavLink } from 'react-router-dom'
+import { CSidebarNav, CNavItem, CNavLink } from '@coreui/react'
 import CIcon from '@coreui/icons-react'
-import { cilChart, cilDevices, cilEqualizer, cilThumbUp, cilSpeech, cilCode, cilEnvelopeClosed  } from '@coreui/icons'
+import { cilChart, cilSpeech, cilCode, cilDevices, cilHome } from '@coreui/icons'
 import './customCss.css'
 
 const AppSidebar = () => {
-  const [unfoldable, setUnfoldable] = useState(false)
-  const [visible, setVisible] = useState(true)
-
   return (
-    // <CSidebar narrow>
-      <CSidebarNav compact className="sg-sidebar-nav border-end h-100">
-        <CNavTitle></CNavTitle>
-        {/* <CTooltip content="Dashboard" placement="right">
-          <CNavItem href="/dashboard"> 
-            <CIcon customClassName="nav-icon" icon={cilChart} />Dashboard
-          </CNavItem>
-        </CTooltip> */}
-        <CNavItem href="/dashboard"> 
-            <CIcon customClassName="nav-icon" icon={cilChart} />Dashboard
+    <div className="sg-sidebar h-100 border-end">
+      <CSidebarNav compact className="sg-sidebar-nav">
+        <CNavItem> 
+          <CNavLink as={NavLink} to="/home">
+            <CIcon customClassName="nav-icon" icon={cilHome} />
+            <span>Home</span>
+          </CNavLink>
         </CNavItem>
-        <CNavItem href="/about"> 
-          <CIcon customClassName="nav-icon" icon={cilDevices} />About
+
+        <CNavItem> 
+          <CNavLink as={NavLink} to="/realtime">
+            <CIcon customClassName="nav-icon" icon={cilDevices} />
+            <span>Monitoring</span>
+          </CNavLink>
         </CNavItem>
-        <CNavItem href="/about"> 
-          <CIcon customClassName="nav-icon" icon={cilEqualizer} />Information
+        
+        <CNavItem> 
+          <CNavLink as={NavLink} to="/dashboard">
+            <CIcon customClassName="nav-icon" icon={cilChart} />
+            <span>Dashboard</span>
+          </CNavLink>
         </CNavItem>
-        <CNavItem href="/about"> 
-          <CIcon customClassName="nav-icon" icon={cilThumbUp} />Feedback
+
+        <CNavItem> 
+          <CNavLink as={NavLink} to="/about">
+            <CIcon customClassName="nav-icon" icon={cilSpeech} />
+            <span>About</span>
+          </CNavLink>
         </CNavItem>
-        <CNavItem href="/about"> 
-          <CIcon customClassName="nav-icon" icon={cilSpeech} />Help
-        </CNavItem>
-        <CNavItem className="mt-auto" href="#">
-          <CIcon customClassName="nav-icon" icon={cilCode} /> Slope Guard Team
-        </CNavItem>
-        <CNavItem href="#">
-          <CIcon customClassName="nav-icon" icon={cilEnvelopeClosed} /> Email us
+
+        <CNavItem className="mt-auto">
+          <CNavLink as={NavLink} to="/teams">
+            <CIcon customClassName="nav-icon" icon={cilCode} /> 
+            <span>TerraSafe Team</span>
+          </CNavLink>
         </CNavItem>
       </CSidebarNav>
-    // </CSidebar>
+    </div>
   )
 }
 
